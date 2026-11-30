@@ -1,0 +1,37 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-platform-image-signature
+  annotations:
+    policies.kyverno.io/title: Verify Cosign Keyless Image Signature (Sigstore OIDC)
+    policies.kyverno.io/category: Supply Chain Security
+    policies.kyverno.io/severity: critical
+    policies.kyverno.io/description: >-
+      Ensures container images pulled from this platform's GHCR namespace were
+      cryptographically signed by our GitHub Actions workflow using Sigstore
+      keyless OIDC (Fulcio + Rekor transparency log).
+spec:
+  validationFailureAction: Enforce
+  background: false
+  webhookTimeoutSeconds: 30
+  failurePolicy: Fail
+  rules:
+    - name: verify-ghcr-cosign-oidc
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - demo-prod
+      verifyImages:
+        - imageReferences:
+            - "ghcr.io/lampreave/devsecops-gitops-platform/*"
+          attestors:
+            - count: 1
+              entries:
+                - keyless:
+                    issuer: "https://token.actions.githubusercontent.com"
+                    subjectRegExp: "^https://github\\.com/lampreave/devsecops-gitops-platform/\\.github/workflows/.*"
+                    rekor:
+                      url: https://rekor.sigstore.dev

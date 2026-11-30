@@ -11,6 +11,8 @@ permissions:
   contents: read
   packages: write
   security-events: write
+  id-token: write
+  attestations: write
 
 jobs:
   devsecops-ci:
@@ -24,11 +26,12 @@ jobs:
       push_image: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
   helm-and-gitops:
-    name: Helm & ArgoCD Validation
+    name: Helm, ArgoCD & Kyverno Validation
     uses: ./.github/workflows/reusable-helm-gitops.yml
     with:
       chart_path: charts/demo-service
       gitops_path: gitops
+      policies_path: policies/kyverno
 
   iac-and-ops:
     name: Terraform & Ansible Security Checks

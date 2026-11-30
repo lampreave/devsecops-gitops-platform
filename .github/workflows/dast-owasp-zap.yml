@@ -8,6 +8,9 @@ on:
       - ".github/workflows/dast-owasp-zap.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   zap-baseline:
     name: Dynamic Application Security Testing (OWASP ZAP)
@@ -15,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build and start ephemeral demo-service container
         run: |

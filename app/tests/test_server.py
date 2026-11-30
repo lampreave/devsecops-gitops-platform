@@ -33,6 +33,8 @@ def test_healthz_and_security_headers(live_server: str) -> None:
         assert resp.headers["X-Content-Type-Options"] == "nosniff"
         assert resp.headers["X-Frame-Options"] == "DENY"
         assert "default-src 'none'" in resp.headers["Content-Security-Policy"]
+        assert resp.headers["Cross-Origin-Opener-Policy"] == "same-origin"
+        assert "geolocation=()" in resp.headers["Permissions-Policy"]
         payload = json.loads(resp.read().decode("utf-8"))
         assert payload == {"status": "alive"}
 
@@ -50,6 +52,40 @@ def test_info_endpoint(live_server: str) -> None:
         assert payload["service"] == "demo-service"
         assert "version" in payload
         assert "environment" in payload
+        assert "hostname" in payload
+        assert payload["security_posture"]["zero_external_deps"] is True
+        assert payload["security_posture"]["strict_csp"] is True
+
+
+def test_root_returns_json_by_default(live_server: str) -> None:
+    req = urllib.request.Request(f"{live_server}/", headers={"Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=3) as resp:
+        assert resp.status == 200
+        assert resp.headers["Content-Type"].startswith("application/json")
+        payload = json.loads(resp.read().decode("utf-8"))
+        assert payload["service"] == "demo-service"
+
+
+def test_root_content_negotiation_serves_html_dashboard(live_server: str) -> None:
+    req = urllib.request.Request(f"{live_server}/", headers={"Accept": "text/html,application/xhtml+xml"})
+    with urllib.request.urlopen(req, timeout=3) as resp:
+        assert resp.status == 200
+        assert resp.headers["Content-Type"].startswith("text/html")
+        csp = resp.headers["Content-Security-Policy"]
+        assert "style-src 'sha256-" in csp
+        assert "unsafe-inline" not in csp
+        body = resp.read().decode("utf-8")
+        assert "DevSecOps &amp; GitOps Platform" in body
+        assert "Runtime Security Posture" in body
+
+
+def test_ui_endpoint_always_serves_html(live_server: str) -> None:
+    with urllib.request.urlopen(f"{live_server}/ui", timeout=3) as resp:
+        assert resp.status == 200
+        assert resp.headers["Content-Type"].startswith("text/html")
+        body = resp.read().decode("utf-8")
+        assert "<!DOCTYPE html>" in body
+        assert "/api/v1/info" in body
 
 
 def test_metrics_endpoint(live_server: str) -> None:

@@ -22,3 +22,4 @@ kubeconfig
 .DS_Store
 zap-report.*
 sbom*.json
+*.sarif

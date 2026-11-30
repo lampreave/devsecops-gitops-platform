@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="Defense-in-Depth Layered Security Model">
+  <defs>
+    <linearGradient id="didBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="stepArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="346" rx="16" fill="url(#didBg)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1">SECURITY ARCHITECTURE</text>
+  <text x="32" y="64" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">Defense-in-Depth: 5 Automated Control Layers</text>
+  <text x="1168" y="62" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">OWASP · CIS K8s · SLSA · NIST SSDF</text>
+  <line x1="32" y1="80" x2="1168" y2="80" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Layer 01 -->
+  <g transform="translate(32, 102)">
+    <rect x="0" y="0" width="210" height="218" rx="12" fill="#0d172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="14" y="14" width="38" height="22" rx="6" fill="#0369a1" fill-opacity="0.35"/>
+    <text x="33" y="29" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01</text>
+    <text x="62" y="29" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">Code &amp; PR</text>
+    <line x1="14" y1="48" x2="196" y2="48" stroke="#1e293b"/>
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">
+      <text x="16" y="72">· pre-commit hooks</text>
+      <text x="16" y="96">· Gitleaks secrets</text>
+      <text x="16" y="120">· Ruff + Pytest</text>
+      <text x="16" y="144">· Dependabot alerts</text>
+      <text x="16" y="168">· CODEOWNERS</text>
+    </g>
+    <rect x="14" y="182" width="182" height="24" rx="6" fill="#0c2640"/>
+    <text x="105" y="198" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10" font-weight="600">BLOCK ON LEAKED KEYS</text>
+  </g>
+
+  <path d="M 244 210 L 260 210" stroke="#475569" stroke-width="2" marker-end="url(#stepArrow)"/>
+
+  <!-- Layer 02 -->
+  <g transform="translate(264, 102)">
+    <rect x="0" y="0" width="210" height="218" rx="12" fill="#091d20" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="14" y="14" width="38" height="22" rx="6" fill="#0e7490" fill-opacity="0.35"/>
+    <text x="33" y="29" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02</text>
+    <text x="62" y="29" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">Build &amp; Scan</text>
+    <line x1="14" y1="48" x2="196" y2="48" stroke="#1e293b"/>
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">
+      <text x="16" y="72">· Hadolint strict</text>
+      <text x="16" y="96">· Trivy Image + IaC</text>
+      <text x="16" y="120">· GitHub SARIF tab</text>
+      <text x="16" y="144">· OWASP ZAP DAST</text>
+      <text x="16" y="168">· Strict CSP SHA256</text>
+    </g>
+    <rect x="14" y="182" width="182" height="24" rx="6" fill="#0b2f38"/>
+    <text x="105" y="198" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10" font-weight="600">FAIL FIXABLE HIGH/CRIT</text>
+  </g>
+
+  <path d="M 476 210 L 492 210" stroke="#475569" stroke-width="2" marker-end="url(#stepArrow)"/>
+
+  <!-- Layer 03 -->
+  <g transform="translate(496, 102)">
+    <rect x="0" y="0" width="210" height="218" rx="12" fill="#091f1a" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="14" y="14" width="38" height="22" rx="6" fill="#047857" fill-opacity="0.35"/>
+    <text x="33" y="29" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03</text>
+    <text x="62" y="29" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">Supply Chain</text>
+    <line x1="14" y1="48" x2="196" y2="48" stroke="#1e293b"/>
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">
+      <text x="16" y="72">· Syft CycloneDX</text>
+      <text x="16" y="96">· Cosign Keyless</text>
+      <text x="16" y="120">· SLSA Provenance</text>
+      <text x="16" y="144">· OpenSSF Scorecard</text>
+      <text x="16" y="168">· AWS OIDC (0 keys)</text>
+    </g>
+    <rect x="14" y="182" width="182" height="24" rx="6" fill="#083024"/>
+    <text x="105" y="198" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10" font-weight="600">VERIFIABLE PROVENANCE</text>
+  </g>
+
+  <path d="M 708 210 L 724 210" stroke="#475569" stroke-width="2" marker-end="url(#stepArrow)"/>
+
+  <!-- Layer 04 -->
+  <g transform="translate(728, 102)">
+    <rect x="0" y="0" width="210" height="218" rx="12" fill="#16122c" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="14" y="14" width="38" height="22" rx="6" fill="#6d28d9" fill-opacity="0.35"/>
+    <text x="33" y="29" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04</text>
+    <text x="62" y="29" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">Admission</text>
+    <line x1="14" y1="48" x2="196" y2="48" stroke="#1e293b"/>
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">
+      <text x="16" y="72">· Kyverno Policies</text>
+      <text x="16" y="96">· Cosign VerifyRule</text>
+      <text x="16" y="120">· Block :latest tags</text>
+      <text x="16" y="144">· Helm + Kubeconform</text>
+      <text x="16" y="168">· Scoped AppProject</text>
+    </g>
+    <rect x="14" y="182" width="182" height="24" rx="6" fill="#251b4d"/>
+    <text x="105" y="198" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="10" font-weight="600">POLICY-AS-CODE GATE</text>
+  </g>
+
+  <path d="M 940 210 L 956 210" stroke="#475569" stroke-width="2" marker-end="url(#stepArrow)"/>
+
+  <!-- Layer 05 -->
+  <g transform="translate(960, 102)">
+    <rect x="0" y="0" width="208" height="218" rx="12" fill="#1e170b" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="14" y="14" width="38" height="22" rx="6" fill="#b45309" fill-opacity="0.35"/>
+    <text x="33" y="29" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05</text>
+    <text x="62" y="29" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="700">Runtime &amp; SRE</text>
+    <line x1="14" y1="48" x2="194" y2="48" stroke="#1e293b"/>
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">
+      <text x="16" y="72">· UID 10001 + RO FS</text>
+      <text x="16" y="96">· drop: ALL + Seccomp</text>
+      <text x="16" y="120">· Default-Deny NetPol</text>
+      <text x="16" y="144">· Canary Auto-Abort</text>
+      <text x="16" y="168">· SLO Alerts + Runbook</text>
+    </g>
+    <rect x="14" y="182" width="180" height="24" rx="6" fill="#36260b"/>
+    <text x="104" y="198" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10" font-weight="600">LEAST-PRIVILEGE PODS</text>
+  </g>
+</svg>

@@ -13,23 +13,36 @@ on:
         required: false
         default: "gitops"
         type: string
+      policies_path:
+        description: "Path to Kyverno policy directory"
+        required: false
+        default: "policies/kyverno"
+        type: string
 
 jobs:
   validate-helm-and-gitops:
-    name: Helm Lint, Kubeconform & Trivy Config
+    name: Helm Lint, Kubeconform, Kyverno & Trivy Config
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Helm
         uses: azure/setup-helm@v5.1.0
 
-      - name: Install kubeconform
+      - name: Install kubeconform & Kyverno CLI
         run: |
           curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz \
             | tar -xz -C /usr/local/bin kubeconform
           kubeconform -v
+
+          curl -sSL https://github.com/kyverno/kyverno/releases/download/v1.13.0/kyverno-cli_v1.13.0_linux_x86_64.tar.gz \
+            | tar -xz -C /usr/local/bin kyverno
+          kyverno version
 
       - name: Lint Helm chart (dev & prod values)
         run: |
@@ -43,17 +56,31 @@ jobs:
           helm template demo-prod "${{ inputs.chart_path }}" -n demo-prod -f "${{ inputs.chart_path }}/values-prod.yaml" > /tmp/rendered/prod.yaml
           kubeconform -strict -ignore-missing-schemas -summary /tmp/rendered/dev.yaml /tmp/rendered/prod.yaml
 
-      - name: Validate ArgoCD GitOps YAML syntax
+      - name: Validate ArgoCD, Rollouts & Kyverno YAML syntax
         run: |
           python3 -c '
           import glob, yaml
-          files = glob.glob("${{ inputs.gitops_path }}/**/*.yaml", recursive=True)
-          assert files, "No GitOps YAML files found"
+          patterns = [
+              "${{ inputs.gitops_path }}/**/*.yaml",
+              "${{ inputs.policies_path }}/**/*.yaml",
+          ]
+          files = sorted({f for p in patterns for f in glob.glob(p, recursive=True)})
+          assert files, "No GitOps or Policy YAML files found"
           for f in files:
               docs = list(yaml.safe_load_all(open(f)))
               assert any(d for d in docs), f"Empty YAML: {f}"
               print("OK:", f)
           '
+
+      - name: Run Kyverno unit tests (pass & fail fixtures)
+        run: kyverno test "${{ inputs.policies_path }}/tests"
+
+      - name: Enforce Kyverno admission policies against rendered Helm manifests
+        run: |
+          kyverno apply "${{ inputs.policies_path }}/admission" \
+            --resource /tmp/rendered/dev.yaml \
+            --resource /tmp/rendered/prod.yaml \
+            --audit-warn=false
 
       - name: Scan rendered manifests with Trivy (Security-as-Code)
         uses: aquasecurity/trivy-action@v0.36.0
@@ -63,3 +90,19 @@ jobs:
           format: table
           exit-code: "1"
           severity: CRITICAL,HIGH
+
+      - name: Publish Helm & Policy Validation Summary
+        if: always()
+        run: |
+          {
+            echo "## Kubernetes, GitOps & Policy-as-Code Summary"
+            echo ""
+            echo "| Validation Layer | Target | Tool |"
+            echo "|---|---|---|"
+            echo "| Chart Linting | \`values-dev.yaml\` & \`values-prod.yaml\` | \`helm lint\` |"
+            echo "| K8s API Schema | Rendered manifests | \`kubeconform -strict\` |"
+            echo "| Policy Unit Tests | Compliant & Insecure Pod fixtures | \`kyverno test\` |"
+            echo "| Admission Policy Gate | Rendered dev & prod Deployments | \`kyverno apply\` |"
+            echo "| Misconfiguration Scan | Rendered manifests (HIGH/CRIT) | \`trivy config\` |"
+            echo "| GitOps & Rollouts YAML | ArgoCD + Argo Rollouts manifests | YAML syntax check |"
+          } >> "${GITHUB_STEP_SUMMARY}"

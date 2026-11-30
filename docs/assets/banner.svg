@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="DevSecOps and GitOps Reference Platform Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="15%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="2" y="2" width="1196" height="296" rx="18" fill="url(#bg)" stroke="#1e293b" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="296" rx="18" fill="url(#grid)"/>
+  <rect x="2" y="2" width="1196" height="296" rx="18" fill="url(#glowLeft)"/>
+  <rect x="2" y="2" width="1196" height="296" rx="18" fill="url(#glowRight)"/>
+
+  <!-- Top accent bar -->
+  <rect x="36" y="2" width="1128" height="3" rx="1.5" fill="url(#accent)"/>
+
+  <!-- Shield Emblem -->
+  <g transform="translate(46, 56)">
+    <rect x="0" y="0" width="68" height="68" rx="16" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1.5"/>
+    <path d="M34 14 L52 21 V35 C52 46 44 53.5 34 57 C24 53.5 16 46 16 35 V21 Z" fill="url(#shieldGrad)" fill-opacity="0.16" stroke="url(#shieldGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M26 35.5 L31.5 41 L43 29" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Eyebrow pill -->
+  <g transform="translate(132, 56)">
+    <rect x="0" y="0" width="420" height="24" rx="12" fill="#0e7490" fill-opacity="0.22" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="14" cy="12" r="4" fill="#34d399"/>
+    <text x="26" y="16" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.8">PRODUCTION REFERENCE PLATFORM · $0 CLOUD COST</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="132" y="122" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.6">DevSecOps &amp; GitOps Platform</text>
+
+  <!-- Subtitle -->
+  <text x="132" y="156" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">End-to-End Secure Software Delivery · Keyless Supply Chain · Kubernetes Policy-as-Code</text>
+  <text x="132" y="179" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400">Built by Eduardo Lampreave · Senior DevOps Engineer · Certified DevSecOps Professional</text>
+
+  <!-- Stack Pills -->
+  <g transform="translate(46, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+    <rect x="0" y="0" width="128" height="30" rx="8" fill="#111c33" stroke="#334155" stroke-width="1"/>
+    <text x="64" y="19" text-anchor="middle" fill="#e2e8f0">GitHub Actions</text>
+
+    <rect x="138" y="0" width="118" height="30" rx="8" fill="#111c33" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="197" y="19" text-anchor="middle" fill="#6ee7b7">Cosign + SLSA</text>
+
+    <rect x="266" y="0" width="124" height="30" rx="8" fill="#111c33" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="328" y="19" text-anchor="middle" fill="#67e8f9">Kyverno Policy</text>
+
+    <rect x="400" y="0" width="144" height="30" rx="8" fill="#111c33" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="472" y="19" text-anchor="middle" fill="#c7d2fe">ArgoCD + Rollouts</text>
+
+    <rect x="554" y="0" width="132" height="30" rx="8" fill="#111c33" stroke="#334155" stroke-width="1"/>
+    <text x="620" y="19" text-anchor="middle" fill="#e2e8f0">Terraform OIDC</text>
+
+    <rect x="696" y="0" width="114" height="30" rx="8" fill="#111c33" stroke="#334155" stroke-width="1"/>
+    <text x="753" y="19" text-anchor="middle" fill="#e2e8f0">SRE Metrics</text>
+  </g>
+
+  <!-- Right-side Live Security Posture Terminal Widget -->
+  <g transform="translate(888, 36)">
+    <rect x="0" y="0" width="272" height="224" rx="12" fill="#060b14" stroke="#1e293b" stroke-width="1.5"/>
+    <!-- Window Chrome -->
+    <rect x="0" y="0" width="272" height="28" rx="12" fill="#0f172a"/>
+    <rect x="0" y="16" width="272" height="12" fill="#0f172a"/>
+    <circle cx="16" cy="14" r="4" fill="#ef4444" fill-opacity="0.8"/>
+    <circle cx="30" cy="14" r="4" fill="#f59e0b" fill-opacity="0.8"/>
+    <circle cx="44" cy="14" r="4" fill="#10b981" fill-opacity="0.8"/>
+    <text x="148" y="18" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">platform-gates.sh</text>
+
+    <!-- Gate Rows -->
+    <g transform="translate(14, 44)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">
+      <text x="0" y="12" fill="#64748b">$ make verify-all</text>
+
+      <rect x="0" y="24" width="244" height="24" rx="5" fill="#0f1e2e"/>
+      <text x="8" y="40" fill="#cbd5e1">Secrets (Gitleaks)</text>
+      <text x="236" y="40" text-anchor="end" fill="#34d399" font-weight="700">PASS</text>
+
+      <rect x="0" y="54" width="244" height="24" rx="5" fill="#0f1e2e"/>
+      <text x="8" y="70" fill="#cbd5e1">CVE Gate (Trivy)</text>
+      <text x="236" y="70" text-anchor="end" fill="#34d399" font-weight="700">0 CRIT</text>
+
+      <rect x="0" y="84" width="244" height="24" rx="5" fill="#0f1e2e"/>
+      <text x="8" y="100" fill="#cbd5e1">Cosign + SLSA</text>
+      <text x="236" y="100" text-anchor="end" fill="#22d3ee" font-weight="700">SIGNED</text>
+
+      <rect x="0" y="114" width="244" height="24" rx="5" fill="#0f1e2e"/>
+      <text x="8" y="130" fill="#cbd5e1">Kyverno Admission</text>
+      <text x="236" y="130" text-anchor="end" fill="#34d399" font-weight="700">ENFORCED</text>
+
+      <rect x="0" y="144" width="244" height="24" rx="5" fill="#0f1e2e"/>
+      <text x="8" y="160" fill="#cbd5e1">ArgoCD GitOps</text>
+      <text x="236" y="160" text-anchor="end" fill="#a78bfa" font-weight="700">SYNCED</text>
+    </g>
+  </g>
+</svg>

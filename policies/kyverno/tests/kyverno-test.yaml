@@ -1,0 +1,66 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: platform-admission-policies
+policies:
+  - ../admission/disallow-latest-tag.yaml
+  - ../admission/require-non-root.yaml
+  - ../admission/require-readonly-rootfs.yaml
+  - ../admission/require-resource-limits.yaml
+resources:
+  - resources.yaml
+results:
+  - policy: disallow-latest-tag
+    rule: require-image-tag
+    resources:
+      - demo-pod-compliant
+    kind: Pod
+    result: pass
+  - policy: disallow-latest-tag
+    rule: disallow-latest
+    resources:
+      - demo-pod-compliant
+    kind: Pod
+    result: pass
+  - policy: disallow-latest-tag
+    rule: disallow-latest
+    resources:
+      - demo-pod-insecure
+    kind: Pod
+    result: fail
+  - policy: require-non-root
+    rule: check-run-as-non-root
+    resources:
+      - demo-pod-compliant
+    kind: Pod
+    result: pass
+  - policy: require-non-root
+    rule: check-run-as-non-root
+    resources:
+      - demo-pod-insecure
+    kind: Pod
+    result: fail
+  - policy: require-readonly-rootfs
+    rule: check-readonly-and-drop-all
+    resources:
+      - demo-pod-compliant
+    kind: Pod
+    result: pass
+  - policy: require-readonly-rootfs
+    rule: check-readonly-and-drop-all
+    resources:
+      - demo-pod-insecure
+    kind: Pod
+    result: fail
+  - policy: require-resource-limits
+    rule: check-requests-and-limits
+    resources:
+      - demo-pod-compliant
+    kind: Pod
+    result: pass
+  - policy: require-resource-limits
+    rule: check-requests-and-limits
+    resources:
+      - demo-pod-insecure
+    kind: Pod
+    result: fail

@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: demo-service-success-rate
+  namespace: demo-prod
+spec:
+  args:
+    - name: prometheus-address
+      value: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+    - name: namespace
+      value: demo-prod
+  metrics:
+    - name: http-success-rate
+      interval: 30s
+      count: 4
+      successCondition: len(result) > 0 && result[0] >= 0.99
+      failureLimit: 1
+      provider:
+        prometheus:
+          address: "{{args.prometheus-address}}"
+          query: |
+            1 - (
+              sum(rate(demo_service_http_requests_total{namespace="{{args.namespace}}",status=~"5.."}[2m]))
+              /
+              clamp_min(sum(rate(demo_service_http_requests_total{namespace="{{args.namespace}}"}[2m])), 1)
+            )
