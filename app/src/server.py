@@ -412,7 +412,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         accept = self.headers.get("Accept", "")
         return "text/html" in accept.lower()
 
-    def do_GET(self) -> None:  # noqa: N802
+    def do_GET(self) -> None:
         if self.path == "/healthz":
             self._send_json(HTTPStatus.OK, {"status": "alive"})
         elif self.path == "/readyz":
@@ -438,7 +438,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         else:
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
 
-    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+    def log_message(self, format: str, *args: Any) -> None:
         LOGGER.info("request client=%s msg=%s", self.client_address[0], format % args)
 
 
@@ -447,7 +447,6 @@ def create_server(host: str = "0.0.0.0", port: int = 8080) -> ThreadingHTTPServe
 
 
 def main() -> None:
-    global _READY
     host = os.getenv("APP_HOST", "0.0.0.0")
     port = int(os.getenv("APP_PORT", "8080"))
     server = create_server(host, port)

@@ -6,10 +6,9 @@ import json
 import threading
 import urllib.error
 import urllib.request
-from typing import Iterator
+from collections.abc import Iterator
 
 import pytest
-
 from src.server import create_server
 
 
